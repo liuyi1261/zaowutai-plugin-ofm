@@ -42,14 +42,14 @@
 - 本插件封装文件：MIT（见根 `LICENSE`）。
 - 打包的 **Our Free Model**：自有代码 MIT；随包第三方组件包括 GPL-3.0 / AGPL-3.0-only / Apache-2.0 等，完整文本与来源见 `licenses/OFM-LICENSE.txt`、`licenses/OFM-THIRD_PARTY_NOTICES.txt`、`service/` 原文件。**本插件不能整体只按 MIT 使用**；请按各组件许可履行义务。
 - **Node.js v22.24.0** 运行时：MIT，见 `licenses/NODE-LICENSE.txt`。
-- 完整第三方声明见 `THIRD_PARTY_NOTICES.md`；上游与打包改动见 `UPSTREAM.md`。本仓库保留 `service/` 源码；OFM 上游源码/tag 见 UPSTREAM。
+- 完整第三方声明见 `THIRD_PARTY_NOTICES.md`；上游与打包改动见 `UPSTREAM.md`。本仓库不重复镜像 OFM 源码/二进制，对应的 OFM 源码见上游 tag `v3.2.6`（UPSTREAM 有链接）；Release 里的插件 zip 直接打包自官方 v3.2.6 安装包。
 
 ## 仓库结构
 
 ```
 plugin.json                 造物台服务插件清单（schema 2 / api 1）
-service/                    OFM v3.2.6 standalone 服务源码（原样）
-runtime/                    node.exe（Release 包内）+ Node 许可/版本
+service/                    （仅 Release zip 内）OFM v3.2.6 standalone 服务，原样
+runtime/                    node.exe（仅 Release zip 内）+ Node 许可/版本
 licenses/                   OFM、Node、第三方许可与声明
 README.md / UPSTREAM.md / THIRD_PARTY_NOTICES.md
 build-release.ps1           从本机 OFM 安装复制 node.exe 并生成插件 zip

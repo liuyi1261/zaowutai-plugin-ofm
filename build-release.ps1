@@ -16,7 +16,8 @@ New-Item -ItemType Directory -Path $runtime -Force | Out-Null
 Copy-Item -LiteralPath $node -Destination (Join-Path $runtime 'node.exe')
 Copy-Item -LiteralPath (Join-Path $OfmDir 'runtime\LICENSE') -Destination (Join-Path $runtime 'LICENSE')
 Copy-Item -LiteralPath (Join-Path $OfmDir 'runtime\version.json') -Destination (Join-Path $runtime 'version.json')
-foreach ($name in @('plugin.json', 'README.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'UPSTREAM.md', 'licenses', 'service')) {
+Copy-Item -LiteralPath (Join-Path $OfmDir 'service') -Destination (Join-Path $stage 'service') -Recurse
+foreach ($name in @('plugin.json', 'README.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'UPSTREAM.md', 'licenses')) {
   Copy-Item -LiteralPath (Join-Path $here $name) -Destination (Join-Path $stage $name) -Recurse
 }
 if (-not $Out) { $Out = Join-Path $here ("zaowutai-plugin-ofm-$Version.zip") }

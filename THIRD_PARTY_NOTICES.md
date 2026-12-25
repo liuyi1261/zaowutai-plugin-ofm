@@ -9,7 +9,7 @@
 - 本插件打包：`service/`（OFM standalone 服务 v3.2.6，原样）、`runtime/node.exe`（Node.js v22.24.0 运行时，原样）
 - **OFM 自有代码：MIT License**，完整文本见 `licenses/OFM-LICENSE.txt`（与 `service/LICENSE` 相同）。
 - OFM 的自有代码是 MIT；但随 OFM 分发还包含第三方组件，README 说明包括 **GPL-3.0、AGPL-3.0-only、Apache-2.0** 等。相应许可证全文和来源记录已随 OFM 包保留在 `service/LICENSE`、`licenses/OFM-LICENSE.txt`、`service/vendor/`、`service/packages/` 等原位置；本插件没有移除或替换这些文件。
-- OFM 完整源码可从上游仓库 `v3.2.6` tag 或 Releases 获取；本仓库 `service/` 保留随包的 OFM 服务源码。若上游条款要求对应源码，请以上游 tag 源码和本仓库打包内容为准。
+- OFM 完整源码可从上游仓库 `v3.2.6` tag 或 Releases 源码包获取；本仓库不重复镜像 OFM 源码/二进制，Release zip 的 `service/` 取自官方安装包、未修改。若上游条款要求对应源码，请以上游 `v3.2.6` tag 源码为准。
 - OFM 的第三方声明：`licenses/OFM-THIRD_PARTY_NOTICES.txt`（与 `service/THIRD_PARTY_NOTICES.txt` 相同）。
 
 ## 2. Node.js 运行时

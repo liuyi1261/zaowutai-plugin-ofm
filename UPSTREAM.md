@@ -11,3 +11,4 @@
   - `ofm.connector.deepseek-flash` → `deepseek-v4.1-flash-free`
 - 旧手动连接方式（`p_234111` / `p_234112`，base `http://127.0.0.1:18900/v1`）会由插件的 `legacy_ids` 自动接管替换；旧 OFM 桌面及其 `%USERPROFILE%\.our-free-model` 数据不由本插件使用或删除。
 - 本插件不包含 OFM 桌面 GUI（`ofm-desktop.exe`）和卸载器，只带独立服务与运行时；也不包含任何用户 OFM 数据。
+- 本仓库不重复镜像 OFM 源码/二进制；对应的 OFM 源码以官方仓库 `v3.2.6` tag 与官方源码包为准（见上方 Release 链接）。Release 里的插件 zip 直接打包自官方安装包，`service/` 未修改。
