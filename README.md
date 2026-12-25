@@ -2,7 +2,7 @@
 
 这是造物台（Creation Studio）的**独立服务插件**，由造物台作者 liuyi1261 维护、独立开源发布，**不是 Our Free Model 官方发布**。
 
-它把 [Our Free Model（OFM）](https://github.com/Ebony-Vinyl/dsh-our-free-model) v3.2.6 的本地免费模型网关打包进造物台：安装插件 → 自动启动 OFM 无界面服务 → 自动在造物台登记两个 OFM 文本模型档 → 自动切换到推荐组合。用户不需要再手动填 `http://127.0.0.1:18900/v1` 和 `forwardKey`。
+它把 [Our Free Model（OFM）](https://github.com/Ebony-Vinyl/dsh-our-free-model) v3.2.6 的本地免费模型网关打包进造物台：安装插件 → 自动启动 OFM 无界面服务 → 自动在造物台登记两个 OFM 文本模型档 → 自动切换到推荐组合。用户不需要再手动填 `http://127.0.0.1:18900/v1` 和 `forwardKey`，也**不需要另外安装 Bun**（插件自带 Bun 1.4.5 运行时）。
 
 ## 安装
 
@@ -16,6 +16,7 @@
 ## 装上之后发生什么
 
 - 插件启动自带 OFM 服务：`http://127.0.0.1:18950`（**独立端口**；不会和你在 18900 上开的 OFM 桌面版抢端口）。
+- 插件带齐免费车道依赖：Node.js v22.24.0（启动 OFM）和 Bun v1.4.5（OFM 调用免费模型时由 `OUR_FREE_MODEL_BUN` 指向插件自带的 `runtime/bun.exe`）。全新机器不需要预装 Bun / Node / OFM。
 - 自动登记两个文本模型档并切到推荐档：
   - `ofm.connector.recommended`：**OFM 免费 · 推荐组合（自动换下一个）** → `combo:recommended-free`，ctx 200000（当前档）
   - `ofm.connector.deepseek-flash`：**OFM 免费 · DeepSeek V4.1 Flash** → `deepseek-v4.1-flash-free`，ctx 200000
@@ -33,7 +34,7 @@
 ## 可用性与边界
 
 - OFM 的免费模型来自第三方渠道/账号，**清单与可用性会变**；本插件不保证永久免费或模型始终可用。第一次启动会由 OFM 自动同步清单。
-- 本插件只带 OFM 的 **standalone 服务**和 Node 运行时，不带 OFM 桌面 GUI；不包含任何账号或密钥。默认免费车道可用性以 OFM 实测为准。
+- 本插件只带 OFM 的 **standalone 服务**、Node 与 Bun 运行时，不带 OFM 桌面 GUI；不包含任何账号或密钥。默认免费车道可用性以 OFM 实测为准。
 - 请求会经本机 OFM 服务转发到上游模型提供方；请遵守 OFM 与各模型服务的条款，不要发送敏感数据。
 - 本插件不修改 OFM 源代码；仅做打包与造物台插件接入。
 
@@ -42,6 +43,7 @@
 - 本插件封装文件：MIT（见根 `LICENSE`）。
 - 打包的 **Our Free Model**：自有代码 MIT；随包第三方组件包括 GPL-3.0 / AGPL-3.0-only / Apache-2.0 等，完整文本与来源见 `licenses/OFM-LICENSE.txt`、`licenses/OFM-THIRD_PARTY_NOTICES.txt`、`service/` 原文件。**本插件不能整体只按 MIT 使用**；请按各组件许可履行义务。
 - **Node.js v22.24.0** 运行时：MIT，见 `licenses/NODE-LICENSE.txt`。
+- **Bun v1.4.5** 运行时（win32 x64）：Bun 本身 MIT；官方二进制静态链接 JavaScriptCore/WebKit（LGPL-2）等第三方组件，完整说明见 `licenses/BUN-LICENSE.md`；来源 <https://github.com/oven-sh/bun/releases/tag/bun-v1.4.5>。
 - 完整第三方声明见 `THIRD_PARTY_NOTICES.md`；上游与打包改动见 `UPSTREAM.md`。本仓库不重复镜像 OFM 源码/二进制，对应的 OFM 源码见上游 tag `v3.2.6`（UPSTREAM 有链接）；Release 里的插件 zip 直接打包自官方 v3.2.6 安装包。
 
 ## 仓库结构
@@ -49,10 +51,10 @@
 ```
 plugin.json                 造物台服务插件清单（schema 2 / api 1）
 service/                    （仅 Release zip 内）OFM v3.2.6 standalone 服务，原样
-runtime/                    node.exe（仅 Release zip 内）+ Node 许可/版本
-licenses/                   OFM、Node、第三方许可与声明
+runtime/                    node.exe + bun.exe（仅 Release zip 内）+ Node 许可/版本
+licenses/                   OFM、Node、Bun、第三方许可与声明
 README.md / UPSTREAM.md / THIRD_PARTY_NOTICES.md
-build-release.ps1           从本机 OFM 安装复制 node.exe 并生成插件 zip
+build-release.ps1           从本机 OFM 安装复制 node.exe、从官方 Bun zip 取 bun.exe 并生成插件 zip
 ```
 
 本仓库 GitHub Release 里的 `zaowutai-plugin-ofm-1.0.0.zip` 就是造物台插件市场下载的包（`plugin.json` 在 zip 根目录）。

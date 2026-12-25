@@ -6,7 +6,7 @@
   "version": "1.0.0",
   "kind": "service",
   "permissions": ["service"],
-  "description": "把 Our Free Model 本地免费模型网关接入造物台：插件自带 OFM 服务和 Node 运行时，安装后自动启动，登记并切换到 OFM 推荐组合（另有 DeepSeek V4.1 Flash 档）。旧版本机手动添加的 OFM 模型档会被自动接管替换。免费模型清单与可用性由上游 OFM/各渠道决定。",
+  "description": "把 Our Free Model 本地免费模型网关接入造物台：插件自带 OFM 服务、Node 与 Bun 运行时（免去新用户另装 Bun），安装后自动启动，登记并切换到 OFM 推荐组合（另有 DeepSeek V4.1 Flash 档）。旧版本机手动添加的 OFM 模型档会被自动接管替换。免费模型清单与可用性由上游 OFM/各渠道决定。",
   "author": "liuyi1261（造物台作者发布；独立插件）",
   "license": "MIT + third-party (see licenses/)",
   "homepage": "https://github.com/liuyi1261/zaowutai-plugin-ofm",
@@ -14,6 +14,7 @@
   "service": {
     "program": "runtime/node.exe",
     "args": ["service/packages/standalone/cli.mjs", "--port", "{port}", "--data-dir", "{data_dir}/ofm"],
+    "env": {"OUR_FREE_MODEL_BUN": "{plugin_dir}/runtime/bun.exe"},
     "port": 18950,
     "health_url": "http://127.0.0.1:{port}/health",
     "health_timeout_ms": 120000,

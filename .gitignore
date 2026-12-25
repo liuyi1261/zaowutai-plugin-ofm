@@ -1,3 +1,4 @@
-﻿runtime/node.exe
+runtime/node.exe
+runtime/bun.exe
 .release-stage/
 *.zip
