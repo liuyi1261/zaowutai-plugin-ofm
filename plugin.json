@@ -1,0 +1,50 @@
+{
+  "schema": 2,
+  "api": 1,
+  "id": "liuyi1261.ofm",
+  "name": "OFM 接入（Our Free Model）",
+  "version": "1.0.0",
+  "kind": "service",
+  "permissions": ["service"],
+  "description": "把 Our Free Model 本地免费模型网关接入造物台：插件自带 OFM 服务和 Node 运行时，安装后自动启动，登记并切换到 OFM 推荐组合（另有 DeepSeek V4.1 Flash 档）。旧版本机手动添加的 OFM 模型档会被自动接管替换。免费模型清单与可用性由上游 OFM/各渠道决定。",
+  "author": "liuyi1261（造物台作者发布；独立插件）",
+  "license": "MIT + third-party (see licenses/)",
+  "homepage": "https://github.com/liuyi1261/zaowutai-plugin-ofm",
+  "source": "https://github.com/liuyi1261/zaowutai-plugin-ofm",
+  "service": {
+    "program": "runtime/node.exe",
+    "args": ["service/packages/standalone/cli.mjs", "--port", "{port}", "--data-dir", "{data_dir}/ofm"],
+    "port": 18950,
+    "health_url": "http://127.0.0.1:{port}/health",
+    "health_timeout_ms": 120000,
+    "stop_timeout_ms": 8000,
+    "autostart": true
+  },
+  "contributions": {
+    "llm_profiles": [
+      {
+        "id": "ofm.connector.recommended",
+        "name": "OFM 免费 · 推荐组合（自动换下一个）",
+        "kind": "cloud",
+        "base": "http://127.0.0.1:{port}/v1",
+        "model": "combo:recommended-free",
+        "api_key_from": {"file": "ofm/settings.json", "key": "forwardKey"},
+        "ctx": 200000,
+        "native_tools": "auto",
+        "make_current": true,
+        "legacy_ids": ["p_234111"]
+      },
+      {
+        "id": "ofm.connector.deepseek-flash",
+        "name": "OFM 免费 · DeepSeek V4.1 Flash",
+        "kind": "cloud",
+        "base": "http://127.0.0.1:{port}/v1",
+        "model": "deepseek-v4.1-flash-free",
+        "api_key_from": {"file": "ofm/settings.json", "key": "forwardKey"},
+        "ctx": 200000,
+        "native_tools": "auto",
+        "legacy_ids": ["p_234112"]
+      }
+    ]
+  }
+}
